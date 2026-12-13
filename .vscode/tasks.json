@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build & run current solution",
+      "type": "shell",
+      "command": "g++ -std=c++17 -g -Wall -Wextra -pthread \"${file}\" -o \"${fileDirname}/a.out\" && \"${fileDirname}/a.out\"",
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Build & run with sanitizers (memory + UB)",
+      "type": "shell",
+      "command": "g++ -std=c++17 -g -O1 -pthread -fsanitize=address,undefined \"${file}\" -o \"${fileDirname}/a.out\" && \"${fileDirname}/a.out\"",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Build & run with ThreadSanitizer (data races)",
+      "type": "shell",
+      "command": "g++ -std=c++17 -g -O1 -pthread -fsanitize=thread \"${file}\" -o \"${fileDirname}/a.out\" && \"${fileDirname}/a.out\"",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Start interview timer (45 min)",
+      "type": "shell",
+      "command": "bash judge/timer.sh 45",
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    }
+  ]
+}
