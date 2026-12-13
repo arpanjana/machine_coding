@@ -17,20 +17,24 @@ judge/
 ```
 The hidden tests are **not** in this repository.
 
-## Workflow for a round
-1. Pull the branch and open `problems/<NN_name>/README.md`.
-2. Write the code in `problems/<NN_name>/solution.cpp`. Keep the class name and method signatures
+## Workflow for a round (VS Code)
+One-time setup: clone the repo, open the folder in VS Code, install the recommended C/C++ extension,
+and make sure `g++` is installed (macOS: `xcode-select --install`; Windows: use WSL).
+
+1. `git pull` and open `problems/<NN_name>/README.md` for the problem.
+2. **Terminal → Run Task → "Start interview timer (45 min)"**.
+3. Write the code in `problems/<NN_name>/solution.cpp`, keeping the class name and method signatures
    from the README. A `main()` for your own testing is fine; the judge renames it.
-3. Try it yourself: `g++ -std=c++17 -pthread problems/<NN_name>/solution.cpp -o /tmp/a && /tmp/a`
-4. Commit and push, then tell Claude **"submit"**. (Or paste the code into the chat.)
-5. Claude runs the hidden tests and reports each failing test by name and by what it checks:
+4. Test with **Ctrl/Cmd+Shift+B** (build & run the open file). Two more tasks run your code under
+   AddressSanitizer or ThreadSanitizer, the same checks the judge uses.
+5. Commit and push, then tell Claude **"submit"**.
+6. Claude pulls, runs the hidden tests and reports each failing test by name and by what it checks:
    - `WRONG ANSWER`: a check failed
    - `TIMEOUT`: deadlock, infinite loop or too slow (not O(1) where O(1) is required)
    - `DATA RACE`: ThreadSanitizer found unsynchronised access
    - `MEMORY/UB ERROR`: AddressSanitizer/UBSan found a leak, use-after-free or UB
    - `CRASH`: the process died
-6. Fix and resubmit as many times as you like, then get the code review.
-7. The final solution and `REVIEW.md` are committed to the repo.
+7. Fix and resubmit as many times as you like, then Claude reviews the code and commits `REVIEW.md`.
 
 ## Rounds
 | # | Problem | Topics | Status |
