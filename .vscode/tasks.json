@@ -5,31 +5,91 @@
       "label": "Build & run current solution",
       "type": "shell",
       "command": "g++ -std=c++17 -g -Wall -Wextra -pthread \"${file}\" -o \"${fileDirname}/a.out\" && \"${fileDirname}/a.out\"",
-      "group": { "kind": "build", "isDefault": true },
-      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
-      "problemMatcher": ["$gcc"]
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "windows": {
+        "command": "g++ -std=c++17 -g -Wall -Wextra -pthread \"${file}\" -o \"${fileDirname}\\\\a.exe\" && \"${fileDirname}\\\\a.exe\"",
+        "options": {
+          "shell": {
+            "executable": "cmd.exe",
+            "args": [
+              "/d",
+              "/c"
+            ]
+          }
+        }
+      }
     },
     {
       "label": "Build & run with sanitizers (memory + UB)",
       "type": "shell",
       "command": "g++ -std=c++17 -g -O1 -pthread -fsanitize=address,undefined \"${file}\" -o \"${fileDirname}/a.out\" && \"${fileDirname}/a.out\"",
-      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
-      "problemMatcher": ["$gcc"]
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
     },
     {
       "label": "Build & run with ThreadSanitizer (data races)",
       "type": "shell",
       "command": "g++ -std=c++17 -g -O1 -pthread -fsanitize=thread \"${file}\" -o \"${fileDirname}/a.out\" && \"${fileDirname}/a.out\"",
-      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
-      "problemMatcher": ["$gcc"]
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "windows": {
+        "command": "echo Sanitizers are not available on Windows MinGW. Claude runs them for you on submit.",
+        "options": {
+          "shell": {
+            "executable": "cmd.exe",
+            "args": [
+              "/d",
+              "/c"
+            ]
+          }
+        }
+      }
     },
     {
-      "label": "Start interview timer (45 min)",
+      "label": "Start interview timer (60 min)",
       "type": "shell",
-      "command": "bash judge/timer.sh 45",
+      "command": "bash judge/timer.sh 60",
       "isBackground": true,
-      "presentation": { "reveal": "always", "panel": "dedicated" },
-      "problemMatcher": []
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": [],
+      "windows": {
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File judge\\timer.ps1 60",
+        "options": {
+          "shell": {
+            "executable": "cmd.exe",
+            "args": [
+              "/d",
+              "/c"
+            ]
+          }
+        }
+      }
     }
   ]
 }

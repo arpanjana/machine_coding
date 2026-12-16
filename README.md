@@ -22,7 +22,7 @@ One-time setup: clone the repo, open the folder in VS Code, install the recommen
 and make sure `g++` is installed (macOS: `xcode-select --install`; Windows: use WSL).
 
 1. `git pull` and open `problems/<NN_name>/README.md` for the problem.
-2. **Terminal → Run Task → "Start interview timer (45 min)"**.
+2. **Terminal → Run Task → "Start interview timer (60 min)"**.
 3. Write the code in `problems/<NN_name>/solution.cpp`, keeping the class name and method signatures
    from the README. A `main()` for your own testing is fine; the judge renames it.
 4. Test with **Ctrl/Cmd+Shift+B** (build & run the open file). Two more tasks run your code under
