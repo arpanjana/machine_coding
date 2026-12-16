@@ -39,6 +39,6 @@ and make sure `g++` is installed (macOS: `xcode-select --install`; Windows: use 
 ## Rounds
 | # | Problem | Topics | Status |
 |---|---------|--------|--------|
-| 1 | [LRU Cache](problems/01_lru_cache/README.md) | hashmap + linked list, templates, mutex | in progress |
+| 1 | [LRU Cache](problems/01_lru_cache/README.md) | hashmap + linked list, templates, mutex | attempted 2026-12-16, no hire: [review](problems/01_lru_cache/REVIEW.md) |
 
 Earlier solutions: `AsyncLogger.cpp`, `Trie_implementation.cpp`.
