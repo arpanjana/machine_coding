@@ -49,6 +49,47 @@ and the core pointer manipulation was not worked out.
 - `mutable std::mutex`, locked with `std::lock_guard` in `get`, `put` **and** `size`.
 - Destructor that frees all nodes; copying deleted.
 
+## Communication
+
+**What went well**
+- **You asked questions before coding** about data types, complexity, capacity and threads.
+- **You reasoned out loud about locking.** Your explanation of why `get` and `put` must share a mutex
+  showed real understanding.
+- **You admitted mistakes quickly.** "I made a mistake, since key would be unique we need overwrite"
+  is exactly the right reaction.
+- **You were honest when you didn't know something**, for example `shared_mutex`.
+
+**What to fix**
+1. **Listen to the problem statement.** You asked about the eviction policy after it had been stated.
+   Repeat the problem back in your own words first, to show you heard it.
+2. **Answer the question you were asked.** Three questions were skipped several times: `put` on an
+   existing key, capacity 0, and the data structures. Skipped questions look like avoidance. If you
+   want to come back to one later, say so: "Good point, I'll handle capacity 0 as a no-op."
+3. **Don't make requirement decisions silently in code comments.** The comment *"will we consider
+   duplicate value… I am going with later option"* is a question for the interviewer, and asking it
+   would have prevented the bug.
+4. **Offer an alternative instead of only "I don't know".**
+   - Instead of: "I don't know how to use optional."
+   - Say: "I'm not fluent with `std::optional`. Can I use `bool get(const K&, V& out)` for now and
+     switch later?"
+   - Instead of: "Sorry, not sure about shared_mutex."
+   - Say: "I haven't used it, but if it allows many readers at once, it would only help if `get` were
+     read-only, and here it moves the node."
+5. **Be precise.** "A and C need to be changed and then head" sounds like a guess. Name each pointer.
+   If you can't, say "let me draw it" and work it out step by step.
+6. **Don't go silent.** There were about 15 minutes without a word, and two check-ins went unanswered.
+   Give a one-line update every 5 minutes, for example "Writing unlink now", "Stuck on the tail case",
+   or "get done, starting put".
+7. **Present the design in one structured message, not in pieces.** Lead with the conclusion, then
+   the reasons. Use short sentences instead of one long run-on.
+
+**A 60-second design summary template** (say it before you code)
+> "API: `optional<V> get(const K&)`, `void put(const K&, const V&)`, `size()`. Existing key: overwrite
+> and move to front. Capacity 0: store nothing. Data structures: hash map from key to node, plus a
+> doubly linked list with dummy head and tail, most recent at the front, so get, put and evict are all
+> O(1). Locking: one mutex for everything, because even `get` reorders the list. I'll build it
+> single-threaded first, then add the lock. Any concerns before I start?"
+
 ## Answers to the follow-up questions
 - **Why not `std::shared_mutex`?** An LRU `get` is a *write*: it relinks the node. Two threads
   holding a shared lock would corrupt the list. `get` needs the exclusive lock, so a reader-writer lock
